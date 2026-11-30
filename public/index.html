@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة تعليم إلكتروني</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>🎓 منصة تعليم إلكتروني</h1>
+    <div class="spacer"></div>
+    <nav>
+      <a href="/">الدورات</a>
+      <a href="#my-learning">دوراتي</a>
+      <a href="#verify">التحقق من شهادة</a>
+      <a href="/manage">لوحة المعلم / الإدارة</a>
+    </nav>
+    <span class="user" id="userLabel"></span>
+    <button class="link hidden" id="logoutBtn">تسجيل الخروج</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Login -->
+  <section id="loginSection" class="card hidden" style="max-width:520px;margin:0 auto">
+    <h2 style="margin-top:0">تسجيل الدخول</h2>
+    <div id="loginErr" class="alert err hidden"></div>
+    <form id="loginForm">
+      <label>اسم المستخدم</label>
+      <input name="username" required autocomplete="username" placeholder="student">
+      <label>كلمة المرور</label>
+      <input name="password" type="password" required autocomplete="current-password" placeholder="••••">
+      <div style="margin-top:16px"><button class="btn" type="submit">دخول</button></div>
+    </form>
+    <div class="demo-logins">
+      <b>حسابات تجريبية:</b><br>
+      طالب: <code>student / 1111</code> &nbsp; طالبة: <code>student2 / 1111</code><br>
+      معلم: <code>teacher / 2222</code> &nbsp; معلمة: <code>teacher2 / 2222</code><br>
+      مدير: <code>admin / 1234</code>
+    </div>
+  </section>
+
+  <!-- Main app -->
+  <main id="app" class="hidden">
+    <h2 class="section-title" style="margin-top:0">📚 كتالوج الدورات</h2>
+    <div class="card" style="margin-bottom:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+      <div style="flex:1;min-width:180px">
+        <label style="margin-top:0">بحث</label>
+        <input id="filterQ" placeholder="ابحث عن دورة…">
+      </div>
+      <div>
+        <label style="margin-top:0">التصنيف</label>
+        <select id="filterCat"><option value="">كل التصنيفات</option></select>
+      </div>
+      <div>
+        <label style="margin-top:0">المستوى</label>
+        <select id="filterLevel">
+          <option value="">كل المستويات</option>
+          <option value="beginner">مبتدئ</option>
+          <option value="intermediate">متوسط</option>
+          <option value="advanced">متقدم</option>
+        </select>
+      </div>
+      <button class="btn ghost" id="filterBtn">بحث</button>
+    </div>
+    <div id="catalog" class="grid"></div>
+
+    <h2 class="section-title" id="my-learning">🎒 دوراتي</h2>
+    <div id="myLearning"></div>
+
+    <!-- Course detail -->
+    <section id="courseDetail" class="hidden">
+      <hr style="margin:28px 0;border:none;border-top:1px solid #e5e7eb">
+      <button class="btn ghost small" id="backBtn">← العودة للكتالوج</button>
+      <div id="detailBody"></div>
+    </section>
+
+    <h2 class="section-title" id="verify">🔍 التحقق من شهادة</h2>
+    <div class="card" style="max-width:560px">
+      <p class="muted">أدخل كود التحقق الموجود على الشهادة (مثال: LEARN-2026-1001)</p>
+      <div style="display:flex;gap:8px">
+        <input id="verifyCode" placeholder="LEARN-2026-XXXX" style="direction:ltr;text-align:left">
+        <button class="btn" id="verifyBtn">تحقق</button>
+      </div>
+      <div id="verifyResult" style="margin-top:12px"></div>
+    </div>
+  </main>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

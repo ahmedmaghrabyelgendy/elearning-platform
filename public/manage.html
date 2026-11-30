@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة المعلم / الإدارة — منصة تعليم إلكتروني</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>🎓 لوحة المعلم / الإدارة</h1>
+    <div class="spacer"></div>
+    <nav>
+      <a href="/">العودة للمنصة</a>
+    </nav>
+    <span class="user" id="userLabel"></span>
+    <button class="link hidden" id="logoutBtn">تسجيل الخروج</button>
+  </div>
+</header>
+
+<div class="container">
+  <section id="loginSection" class="card hidden" style="max-width:520px;margin:0 auto">
+    <h2 style="margin-top:0">تسجيل الدخول</h2>
+    <p class="muted">هذه اللوحة للمعلمين والمدير فقط. سجّل دخولك أولاً.</p>
+    <div id="loginErr" class="alert err hidden"></div>
+    <form id="loginForm">
+      <label>اسم المستخدم</label>
+      <input name="username" required placeholder="teacher">
+      <label>كلمة المرور</label>
+      <input name="password" type="password" required placeholder="••••">
+      <div style="margin-top:16px"><button class="btn" type="submit">دخول</button></div>
+    </form>
+    <div class="demo-logins">
+      معلم: <code>teacher / 2222</code> &nbsp; معلمة: <code>teacher2 / 2222</code><br>
+      مدير: <code>admin / 1234</code>
+    </div>
+  </section>
+
+  <main id="app" class="hidden">
+    <div id="notAllowed" class="alert err hidden">هذه اللوحة للمعلمين والمدير فقط — حساب الطالب لا يصل إليها.</div>
+
+    <section id="adminSection" class="hidden">
+      <h2 class="section-title" style="margin-top:0">📊 لوحة الإدارة</h2>
+      <div class="kpis" id="adminKpis"></div>
+    </section>
+
+    <section id="teacherSection" class="hidden">
+      <h2 class="section-title">📚 دوراتي</h2>
+      <div id="teacherCourses"></div>
+    </section>
+
+    <section id="builderSection" class="hidden">
+      <h2 class="section-title">➕ إنشاء دورة جديدة</h2>
+      <div class="card">
+        <div id="builderMsg"></div>
+        <form id="courseForm">
+          <label>عنوان الدورة</label>
+          <input name="title" required>
+          <label>الوصف</label>
+          <textarea name="description" rows="2"></textarea>
+          <div class="form-row">
+            <div><label>التصنيف</label><input name="category" placeholder="برمجة"></div>
+            <div><label>المستوى</label>
+              <select name="level"><option value="beginner">مبتدئ</option><option value="intermediate">متوسط</option><option value="advanced">متقدم</option></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div><label>السعر (جنيه — 0 = مجاني)</label><input name="price_egp" type="number" min="0" value="0"></div>
+            <div><label>لون الغلاف</label><input name="cover_color" type="color" value="#4338ca" style="height:42px"></div>
+          </div>
+          <div style="margin-top:14px"><button class="btn" type="submit">إنشاء الدورة (مسودة)</button></div>
+        </form>
+      </div>
+
+      <h3 class="section-title">إضافة درس لدورة</h3>
+      <div class="card">
+        <div id="lessonMsg"></div>
+        <form id="lessonForm">
+          <label>الدورة</label>
+          <select id="lessonCourse"></select>
+          <label>عنوان الدرس</label>
+          <input name="title" required>
+          <label>الوصف</label>
+          <input name="description">
+          <div class="form-row">
+            <div><label>رابط الفيديو (MP4 عام)</label><input name="video_url" required dir="ltr" placeholder="https://…/lesson.mp4"></div>
+            <div><label>المدة بالثواني</label><input name="duration_seconds" type="number" min="0" value="60"></div>
+          </div>
+          <div style="margin-top:14px"><button class="btn" type="submit">إضافة الدرس</button></div>
+        </form>
+      </div>
+
+      <h3 class="section-title">إضافة اختبار لدورة</h3>
+      <div class="card">
+        <div id="quizMsg"></div>
+        <form id="quizForm">
+          <label>الدورة</label>
+          <select id="quizCourse"></select>
+          <label>عنوان الاختبار</label>
+          <input name="title" required value="اختبار الدورة">
+          <label>الأسئلة (سؤال في كل سطر، الصيغة: السؤال | خيار1 | خيار2 | خيار3 | خيار4 | رقم الإجابة الصحيحة 1-4)</label>
+          <textarea name="questions" rows="5" dir="rtl" placeholder="ما ناتج 2+2؟ | 3 | 4 | 5 | 6 | 2"></textarea>
+          <div style="margin-top:14px"><button class="btn" type="submit">حفظ الاختبار</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="/manage.js"></script>
+</body>
+</html>
